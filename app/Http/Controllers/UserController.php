@@ -21,6 +21,11 @@ class UserController extends Controller
 
     public function addToCollection(Request $request, User $user)
     {
+        // User hanya boleh mengubah koleksi miliknya sendiri
+        if (auth('api')->id() !== $user->id) {
+            return response()->json(['message' => 'Forbidden: hanya bisa mengubah koleksi milik sendiri'], 403);
+        }
+
         $request->validate([
             'media_id' => 'required|integer|exists:media,id',
         ]);
@@ -36,6 +41,11 @@ class UserController extends Controller
 
     public function removeFromCollection(User $user, Media $media)
     {
+        // User hanya boleh mengubah koleksi miliknya sendiri
+        if (auth('api')->id() !== $user->id) {
+            return response()->json(['message' => 'Forbidden: hanya bisa mengubah koleksi milik sendiri'], 403);
+        }
+
         if (!$user->media()->where('media_id', $media->id)->exists()) {
             return response()->json(['message' => 'Media tidak ada di koleksi'], 404);
         }
@@ -45,8 +55,3 @@ class UserController extends Controller
         return response()->json(['message' => 'Media berhasil dihapus dari koleksi']);
     }
 }
-
-
-/**
- * Custom action: koleksi pengguna
- */

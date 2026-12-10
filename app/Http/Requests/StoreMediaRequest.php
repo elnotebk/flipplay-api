@@ -24,6 +24,7 @@ class StoreMediaRequest extends FormRequest
             'year'   => [$presence, 'integer', 'between:1900,2100'],
             'aura'   => [$presence, Rule::in(['High Energy', 'Melancholy', 'Binge Mode'])],
             'rating' => ['sometimes', 'numeric', 'between:0,10'],
+            'cover'  => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -35,11 +36,9 @@ class StoreMediaRequest extends FormRequest
             'type.in'        => 'Jenis harus anime, manga, drama, atau light_novel',
             'aura.in'        => 'Aura harus High Energy, Melancholy, atau Binge Mode',
             'rating.between' => 'Rating harus di antara 0 sampai 10',
+            'cover.image'    => 'Cover harus berupa gambar',
+            'cover.mimes'    => 'Cover harus berformat jpg, jpeg, png, atau webp',
+            'cover.max'      => 'Ukuran cover maksimal 2 MB',
         ];
     }
 }
-
-
-/**
- * Form Request: validasi
- */

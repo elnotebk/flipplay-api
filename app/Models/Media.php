@@ -9,7 +9,7 @@ class Media extends Model
 {
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'genre', 'year', 'aura', 'rating'];
+    protected $fillable = ['title', 'type', 'genre', 'year', 'aura', 'rating', 'cover_path'];
 
     protected $casts = [
         'year'   => 'integer',
@@ -26,8 +26,3 @@ class Media extends Model
         return $keyword ? $query->where('title', 'like', "%{$keyword}%") : $query;
     }
 }
-
-
-/**
- * Model dan relasi
- */

@@ -22,10 +22,16 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($media as $item) {
-            Media::create($item);
+            Media::firstOrCreate(['title' => $item['title']], $item);
         }
 
-        User::factory()->create(['name' => 'Alif', 'email' => 'alif@example.com']);
-        User::factory()->create(['name' => 'Nisa', 'email' => 'nisa@example.com']);
+        // Akun user biasa (role default 'user')
+        User::firstOrCreate(
+            ['email' => 'nisa@example.com'],
+            ['name' => 'Nisa', 'password' => 'password123']
+        );
+
+        // Akun creator lewat seeder khusus
+        $this->call(CreatorSeeder::class);
     }
 }
