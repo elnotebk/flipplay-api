@@ -31,3 +31,8 @@ return new class extends Migration
         Schema::dropIfExists('media');
     }
 };
+
+
+/**
+ * Migration: struktur database
+ */

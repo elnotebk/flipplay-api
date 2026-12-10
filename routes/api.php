@@ -11,3 +11,8 @@ Route::get('/users', [UserController::class, 'index']);
 Route::get('/users/{user}/collection', [UserController::class, 'collection']);
 Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
 Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+
+
+/**
+ * Routing
+ */

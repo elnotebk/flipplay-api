@@ -26,3 +26,8 @@ class Media extends Model
         return $keyword ? $query->where('title', 'like', "%{$keyword}%") : $query;
     }
 }
+
+
+/**
+ * Model dan relasi
+ */

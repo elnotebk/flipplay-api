@@ -45,3 +45,8 @@ class MediaController extends Controller
         return response()->json(['message' => 'Media berhasil dihapus']);
     }
 }
+
+
+/**
+ * Controller: CRUD Media
+ */

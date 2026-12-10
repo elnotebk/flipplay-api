@@ -51,3 +51,7 @@ class User extends Authenticatable
         ];
     }
 }
+
+/**
+ * Model dan relasi
+ */

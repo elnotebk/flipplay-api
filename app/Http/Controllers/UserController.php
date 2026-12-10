@@ -45,3 +45,8 @@ class UserController extends Controller
         return response()->json(['message' => 'Media berhasil dihapus dari koleksi']);
     }
 }
+
+
+/**
+ * Custom action: koleksi pengguna
+ */

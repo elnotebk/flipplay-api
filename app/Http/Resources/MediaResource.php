@@ -21,3 +21,8 @@ class MediaResource extends JsonResource
         ];
     }
 }
+
+
+/**
+ * API Resource: format JSON
+ */
