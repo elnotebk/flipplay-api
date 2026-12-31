@@ -33,12 +33,12 @@ Akun yang dibuat lewat halaman register selalu mendapat role `user`.
 Prasyarat: PHP 8.2+, Composer, MySQL (Laragon sudah menyediakan semuanya).
 
 ```bash
-git clone <url-repo> flipplay-api
+git clone https://github.com/elnotebk/flipplay-api.git flipplay-api
 cd flipplay-api
 composer install
 cp .env.example .env          # sesuaikan DB_DATABASE, DB_USERNAME, DB_PASSWORD
 php artisan key:generate
-php artisan jwt:secret
+php artisan jwt:secret --force  # --force: langsung mengisi JWT_SECRET tanpa konfirmasi
 # buat database "flipplay" di MySQL terlebih dahulu
 php artisan migrate --seed
 php artisan storage:link      # agar file cover bisa diakses lewat /storage/...
@@ -68,7 +68,23 @@ Buka `http://127.0.0.1:5500` di browser.
   [`config/cors.php`](config/cors.php). Default-nya sudah mencakup port 5500 (Live Server / `php -S`) dan 5173 (Vite).
   Setelah mengubah `.env`, jalankan `php artisan config:clear`.
 
-## Fitur frontend
+## Daftar fitur dan cara penggunaan
+
+Pastikan backend dan frontend sudah berjalan (lihat [Menjalankan](#menjalankan)), lalu buka `http://127.0.0.1:5500`.
+
+| No | Fitur | Akses | Cara penggunaan |
+|---|---|---|---|
+| 1 | Melihat katalog | Semua | Buka halaman **Katalog**. Konten terbaru tampil paling atas, 10 konten per halaman. Pindah halaman dengan **Sebelumnya** / **Berikutnya**. |
+| 2 | Mencari dan memfilter konten | Semua | Isi kolom **Cari judul...** dan/atau pilih aura, lalu klik **Cari**. Kosongkan keduanya dan klik **Cari** untuk menampilkan semua konten lagi. |
+| 3 | Registrasi | Semua | Klik **Daftar**, isi nama, email, dan password (minimal 8 karakter). Setelah berhasil, kamu diarahkan ke halaman login. |
+| 4 | Login | Semua | Klik **Login**, masukkan email dan password. Nama dan role tampil di navbar setelah berhasil. |
+| 5 | Koleksi pribadi | user, creator | Setelah login, klik **+ Koleksi** pada kartu konten. Hasilnya tampil di bagian **Koleksi Saya** di bawah katalog. Klik **Hapus** untuk mengeluarkannya. |
+| 6 | Menambah konten dan upload cover | creator | Buka **Creator Studio**, isi form **Tambah Konten**, pilih file cover bila ada (jpg, png, atau webp, maksimal 2 MB), lalu klik **Simpan**. |
+| 7 | Mengubah konten | creator | Di Creator Studio, klik **Edit** pada konten, ubah isian, lalu klik **Simpan perubahan**. Jika cover tidak diisi, cover lama dipertahankan. Klik **Batal edit** untuk membatalkan. |
+| 8 | Menghapus konten | creator | Di Creator Studio, klik **Hapus** pada konten, lalu setujui konfirmasi. File cover ikut terhapus. |
+| 9 | Logout | user, creator | Klik **Logout** di navbar. Token langsung tidak berlaku lagi di server. |
+
+## Halaman frontend
 
 | Halaman | Fitur |
 |---|---|
