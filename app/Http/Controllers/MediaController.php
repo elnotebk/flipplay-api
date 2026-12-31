@@ -15,6 +15,7 @@ class MediaController extends Controller
         $media = Media::with('users')
             ->search($request->query('title'))
             ->when($request->query('aura'), fn ($q, $aura) => $q->where('aura', $aura))
+            ->orderByDesc('id') // konten terbaru tampil paling atas
             ->paginate(10);
 
         return MediaResource::collection($media);

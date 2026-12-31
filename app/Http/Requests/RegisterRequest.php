@@ -24,7 +24,12 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.unique' => 'Email sudah terdaftar',
+            'name.required'     => 'Nama wajib diisi',
+            'email.required'    => 'Email wajib diisi',
+            'email.email'       => 'Format email tidak valid',
+            'email.unique'      => 'Email sudah terdaftar',
+            'password.required' => 'Password wajib diisi',
+            'password.min'      => 'Password minimal 8 karakter',
         ];
     }
 }

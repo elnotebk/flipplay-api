@@ -1,66 +1,136 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+FlipPlay adalah aplikasi katalog anime, manga, drama, dan light novel yang dikelompokkan berdasarkan *aura*
+(High Energy, Melancholy, Binge Mode). Pengguna bisa melihat katalog dan menyimpan koleksi pribadi,
+sedangkan creator mengelola konten (tambah, ubah, hapus, upload cover) lewat Creator Studio.
 
-## About Laravel
+Project ini terdiri dari:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: REST API Laravel 12 dengan autentikasi JWT dan role (`user`, `creator`).
+- **Frontend**: HTML, CSS, dan JavaScript murni (tanpa framework/bundler) di folder [`frontend/`](frontend/).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Bagian | Teknologi |
+|---|---|
+| Backend | PHP 8.2, Laravel 12, MySQL 8, `tymon/jwt-auth` |
+| Frontend | HTML, CSS, JavaScript (ES Modules, `fetch`, `FormData`, `localStorage`) |
+| Tools | Laragon, Composer, Postman |
 
-## Learning Laravel
+## Akun demo
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Dibuat oleh `php artisan db:seed`:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Role | Email | Password |
+|---|---|---|
+| user | `nisa@example.com` | `password123` |
+| creator | `creator@flipplay.test` | `password123` |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Akun yang dibuat lewat halaman register selalu mendapat role `user`.
 
-## Laravel Sponsors
+## Instalasi backend
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Prasyarat: PHP 8.2+, Composer, MySQL (Laragon sudah menyediakan semuanya).
 
-### Premium Partners
+```bash
+git clone <url-repo> flipplay-api
+cd flipplay-api
+composer install
+cp .env.example .env          # sesuaikan DB_DATABASE, DB_USERNAME, DB_PASSWORD
+php artisan key:generate
+php artisan jwt:secret
+# buat database "flipplay" di MySQL terlebih dahulu
+php artisan migrate --seed
+php artisan storage:link      # agar file cover bisa diakses lewat /storage/...
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Menjalankan
 
-## Contributing
+Jalankan backend dan frontend di dua terminal berbeda.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# Terminal 1 - backend (http://127.0.0.1:8000)
+php artisan serve
 
-## Code of Conduct
+# Terminal 2 - frontend (http://127.0.0.1:5500)
+php -S 127.0.0.1:5500 -t frontend
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Frontend juga bisa dibuka dengan ekstensi **Live Server** di VS Code (klik kanan `frontend/index.html` > *Open with Live Server*).
+Jika Live Server membuka folder root project, alamatnya menjadi `http://127.0.0.1:5500/frontend/index.html`, dan itu tetap berfungsi.
 
-## Security Vulnerabilities
+Buka `http://127.0.0.1:5500` di browser.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Konfigurasi base URL dan CORS
 
-## License
+- Base URL API frontend hanya ditulis di satu tempat: [`frontend/js/config.js`](frontend/js/config.js) (`API_BASE_URL`).
+- Origin frontend yang diizinkan backend diatur lewat `FRONTEND_URLS` di `.env` (dipisah koma), dibaca oleh
+  [`config/cors.php`](config/cors.php). Default-nya sudah mencakup port 5500 (Live Server / `php -S`) dan 5173 (Vite).
+  Setelah mengubah `.env`, jalankan `php artisan config:clear`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Fitur frontend
+
+| Halaman | Fitur |
+|---|---|
+| `index.html` | Katalog dari `GET /api/media` (loading state, pencarian, filter aura, paginasi), cover dari `cover_url`, koleksi pribadi untuk user yang login |
+| `register.html` | Registrasi, error validasi per field |
+| `login.html` | Login, menyimpan token JWT + role ke `localStorage`, pesan jika sesi berakhir |
+| `studio.html` | Creator Studio: route guard (hanya creator), tambah konten + upload cover dengan `FormData`, edit (`POST` + `_method=PATCH`), hapus dengan konfirmasi |
+
+Penanganan error:
+
+- Semua request lewat satu fungsi `apiFetch` ([`frontend/js/api.js`](frontend/js/api.js)) yang melampirkan token, mengecek `response.ok`, dan melempar error berisi `status`.
+- **401** di luar login berarti token tidak valid: token dihapus dan pengguna dikembalikan ke halaman login dengan pesan "Sesi kamu telah berakhir".
+- **403** ditampilkan sebagai pesan "Akses ditolak", halaman tidak crash.
+- **422** ditampilkan per field di bawah input.
+- Tombol submit dinonaktifkan selama request berjalan.
+- Teks dari API di-escape sebelum dimasukkan ke HTML untuk mencegah XSS.
+
+Menu Creator Studio yang disembunyikan untuk role `user` hanyalah kosmetik. Proteksi sebenarnya ada di backend (middleware `role:creator`).
+
+## Dokumentasi API
+
+- Daftar endpoint lengkap (method, endpoint, auth, role, deskripsi): [`docs/API.md`](docs/API.md)
+- Postman Collection: [`docs/FlipPlay.postman_collection.json`](docs/FlipPlay.postman_collection.json)
+
+Cara memakai collection: Import di Postman, jalankan **Auth > Login Creator** atau **Login User**. Token otomatis
+tersimpan ke variabel collection `token`, dan request lain memakainya.
+
+## Struktur folder
+
+```
+flipplay-api/
+├── app/
+│   ├── Http/Controllers/     AuthController, MediaController, UserController
+│   ├── Http/Middleware/      RoleMiddleware (role:creator)
+│   ├── Http/Requests/        Validasi (Login, Register, StoreMedia)
+│   ├── Http/Resources/       MediaResource (cover_url), UserResource
+│   └── Models/               User (JWTSubject), Media
+├── config/cors.php           Origin frontend dari FRONTEND_URLS
+├── database/
+│   ├── migrations/
+│   └── seeders/              DatabaseSeeder (media + user), CreatorSeeder
+├── docs/
+│   ├── API.md                Dokumentasi endpoint
+│   └── FlipPlay.postman_collection.json
+├── frontend/
+│   ├── index.html            Katalog + koleksi
+│   ├── login.html
+│   ├── register.html
+│   ├── studio.html           Creator Studio
+│   ├── css/style.css
+│   └── js/
+│       ├── config.js         API_BASE_URL (konfigurasi terpusat)
+│       ├── api.js            apiFetch, sesi, handleExpiredSession
+│       ├── ui.js             navbar per role, logout, error per field, helper tampilan
+│       ├── home.js, login.js, register.js, studio.js
+├── routes/api.php            Route public, protected (auth:api), studio (role:creator)
+└── storage/app/public/covers File cover hasil upload
+```
+
+## Deploy (ringkas)
+
+1. Backend (mis. Railway): set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` dan `JWT_SECRET` baru, kredensial DB,
+   `FRONTEND_URLS=https://<domain-frontend>`, `LOG_CHANNEL=stderr`. Lalu jalankan `php artisan migrate --force` dan
+   `php artisan storage:link`, serta pasang volume di `/app/storage/app/public`.
+2. Frontend (mis. Vercel, preset *Other*, root directory `frontend`): ubah `API_BASE_URL` di `frontend/js/config.js` ke domain backend.

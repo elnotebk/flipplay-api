@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Katalog</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand">Flip<span>Play</span></a>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Katalog</a>
+            <a href="studio.html" id="creator-studio-menu" class="hidden">Creator Studio</a>
+        </nav>
+        <div class="nav-auth">
+            <div id="guest-menu">
+                <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+            </div>
+            <div id="user-menu" class="hidden">
+                <span id="nav-user-name" class="nav-user"></span>
+                <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="page-alert" class="alert" hidden></div>
+
+        <section class="hero">
+            <h1>Temukan tontonan & bacaan sesuai <em>aura</em>-mu</h1>
+            <p class="muted">Anime, manga, drama, dan light novel pilihan dari para creator FlipPlay.</p>
+        </section>
+
+        <form id="filter-form" class="filters">
+            <input type="search" name="title" placeholder="Cari judul..." aria-label="Cari judul">
+            <select name="aura" aria-label="Filter aura">
+                <option value="">Semua aura</option>
+                <option>High Energy</option>
+                <option>Melancholy</option>
+                <option>Binge Mode</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Cari</button>
+        </form>
+
+        <p id="status-message" class="status" role="status"></p>
+        <div id="media-list" class="media-grid"></div>
+        <div id="pagination" class="pagination"></div>
+
+        <section id="collection-section" class="panel hidden">
+            <div class="panel-head">
+                <h2>Koleksi Saya</h2>
+                <span class="muted">Protected route — butuh token</span>
+            </div>
+            <p id="collection-status" class="status" role="status"></p>
+            <ul id="collection-list" class="collection-list"></ul>
+        </section>
+    </main>
+
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>

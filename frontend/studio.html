@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Creator Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="brand">Flip<span>Play</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Katalog</a>
+            <a href="studio.html" id="creator-studio-menu" class="active hidden">Creator Studio</a>
+        </nav>
+        <div class="nav-auth">
+            <div id="guest-menu" class="hidden">
+                <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+            </div>
+            <div id="user-menu" class="hidden">
+                <span id="nav-user-name" class="nav-user"></span>
+                <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- hidden sampai route guard lolos, supaya konten tidak sempat terlihat -->
+    <main class="container" id="studio-main" hidden>
+        <div class="page-head">
+            <h1>Creator Studio</h1>
+            <p class="muted">Tambah, ubah, dan hapus konten FlipPlay. Cover diunggah dengan <code>FormData</code>.</p>
+        </div>
+
+        <div id="page-alert" class="alert" hidden></div>
+
+        <div class="studio-layout">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2 id="form-title">Tambah Konten</h2>
+                    <button type="button" id="cancel-edit" class="btn btn-ghost btn-sm hidden">Batal edit</button>
+                </div>
+
+                <form id="media-form" novalidate>
+                    <label for="title">Judul</label>
+                    <input type="text" id="title" name="title" placeholder="mis. Frieren">
+                    <small class="field-error" id="error-title"></small>
+
+                    <div class="grid-2">
+                        <div>
+                            <label for="type">Jenis</label>
+                            <select id="type" name="type">
+                                <option value="">Pilih jenis</option>
+                                <option value="anime">Anime</option>
+                                <option value="manga">Manga</option>
+                                <option value="drama">Drama</option>
+                                <option value="light_novel">Light Novel</option>
+                            </select>
+                            <small class="field-error" id="error-type"></small>
+                        </div>
+                        <div>
+                            <label for="aura">Aura</label>
+                            <select id="aura" name="aura">
+                                <option value="">Pilih aura</option>
+                                <option>High Energy</option>
+                                <option>Melancholy</option>
+                                <option>Binge Mode</option>
+                            </select>
+                            <small class="field-error" id="error-aura"></small>
+                        </div>
+                    </div>
+
+                    <label for="genre">Genre</label>
+                    <input type="text" id="genre" name="genre" placeholder="mis. Fantasy">
+                    <small class="field-error" id="error-genre"></small>
+
+                    <div class="grid-2">
+                        <div>
+                            <label for="year">Tahun</label>
+                            <input type="number" id="year" name="year" placeholder="2024">
+                            <small class="field-error" id="error-year"></small>
+                        </div>
+                        <div>
+                            <label for="rating">Rating (0–10)</label>
+                            <input type="number" id="rating" name="rating" step="0.1" placeholder="8.5">
+                            <small class="field-error" id="error-rating"></small>
+                        </div>
+                    </div>
+
+                    <label for="cover">Cover (jpg, png, webp · maks 2 MB)</label>
+                    <input type="file" id="cover" name="cover" accept="image/jpeg,image/png,image/webp">
+                    <small class="field-error" id="error-cover"></small>
+                    <div id="cover-preview" class="cover-preview hidden"></div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Simpan</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Konten</h2>
+                    <span class="muted" id="media-count"></span>
+                </div>
+                <p id="status-message" class="status" role="status"></p>
+                <ul id="studio-list" class="studio-list"></ul>
+                <div id="pagination" class="pagination"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="js/studio.js"></script>
+</body>
+</html>

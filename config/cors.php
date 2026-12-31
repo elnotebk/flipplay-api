@@ -6,7 +6,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    // Origin frontend diambil dari .env (FRONTEND_URLS, pisahkan dengan koma),
+    // supaya saat deploy cukup ubah .env tanpa menyentuh kode.
+    'allowed_origins' => array_map('trim', explode(',', env(
+        'FRONTEND_URLS',
+        'http://127.0.0.1:5500,http://localhost:5500,http://127.0.0.1:5173,http://localhost:5173'
+    ))),
 
     'allowed_origins_patterns' => [],
 
