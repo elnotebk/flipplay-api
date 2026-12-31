@@ -169,7 +169,10 @@ input[type="file"] { padding: .45rem; }
 .studio-list li.editing { border-color: var(--primary); }
 .collection-list li > div, .row-info { flex: 1; display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
 .row-info a { font-size: .85rem; margin-left: .4rem; }
-.row-actions { display: flex; gap: .4rem; }
+.row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.pub-status { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pub-draft { color: #fbbf24; background: rgba(251, 191, 36, .14); }
+.pub-published { color: var(--success); background: rgba(34, 197, 94, .14); }
 .cover-thumb { width: 52px; height: 70px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
 .cover-thumb.cover-placeholder span { font-size: 1.4rem; }
 

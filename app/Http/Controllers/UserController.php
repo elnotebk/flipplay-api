@@ -6,6 +6,7 @@ use App\Http\Resources\UserResource;
 use App\Models\Media;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -16,7 +17,8 @@ class UserController extends Controller
 
     public function collection(User $user)
     {
-        return new UserResource($user->load('media'));
+        // Konten yang ditarik menjadi draft tidak ikut tampil di koleksi
+        return new UserResource($user->load(['media' => fn ($q) => $q->published()]));
     }
 
     public function addToCollection(Request $request, User $user)
@@ -27,7 +29,8 @@ class UserController extends Controller
         }
 
         $request->validate([
-            'media_id' => 'required|integer|exists:media,id',
+            // hanya konten published yang bisa dikoleksi
+            'media_id' => ['required', 'integer', Rule::exists('media', 'id')->where('status', Media::STATUS_PUBLISHED)],
         ]);
 
         if ($user->media()->where('media_id', $request->media_id)->exists()) {

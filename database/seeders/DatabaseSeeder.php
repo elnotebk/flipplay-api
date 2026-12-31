@@ -22,7 +22,13 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($media as $item) {
-            Media::firstOrCreate(['title' => $item['title']], $item);
+            $row = Media::firstOrCreate(['title' => $item['title']], $item);
+
+            // Data contoh langsung dipublikasikan supaya katalog tidak kosong
+            if ($row->wasRecentlyCreated) {
+                $row->status = Media::STATUS_PUBLISHED;
+                $row->save();
+            }
         }
 
         // Akun user biasa (role default 'user')

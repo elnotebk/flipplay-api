@@ -42,10 +42,11 @@ Route::middleware('auth:api')->group(function () {
     |----------------------------------------------------------------------
     */
     Route::middleware('role:creator')->prefix('studio')->group(function () {
-        Route::get('/media', [MediaController::class, 'index']);
+        Route::get('/media', [MediaController::class, 'studioIndex']);
         Route::post('/media', [MediaController::class, 'store']);
-        Route::get('/media/{media}', [MediaController::class, 'show']);
+        Route::get('/media/{media}', [MediaController::class, 'studioShow']);
         Route::patch('/media/{media}', [MediaController::class, 'update']);
+        Route::patch('/media/{media}/status', [MediaController::class, 'updateStatus']); // draft <-> published
         Route::delete('/media/{media}', [MediaController::class, 'destroy']);
 
         Route::get('/users', [UserController::class, 'index']);

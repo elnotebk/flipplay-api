@@ -13,15 +13,16 @@ Endpoint dengan kolom **Auth = Ya** wajib mengirim `Authorization: Bearer <token
 | POST | `/api/auth/login` | Tidak | – | Login, mengembalikan token JWT dan data user (termasuk `role`) |
 | GET | `/api/auth/me` | Ya (Bearer) | user, creator | Profil pengguna yang sedang login |
 | POST | `/api/auth/logout` | Ya (Bearer) | user, creator | Logout, token dimasukkan blacklist |
-| GET | `/api/media` | Tidak | – | Katalog media (paginasi 10, terbaru dulu). Query: `page`, `title`, `aura` |
-| GET | `/api/media/{id}` | Tidak | – | Detail satu media |
+| GET | `/api/media` | Tidak | – | Katalog media berstatus `published` (paginasi 10, terbaru dulu). Query: `page`, `title`, `aura` |
+| GET | `/api/media/{id}` | Tidak | – | Detail satu media `published` (draft menghasilkan 404) |
 | GET | `/api/users/{id}/collection` | Ya (Bearer) | user, creator | Koleksi media milik user |
 | POST | `/api/users/{id}/collection` | Ya (Bearer) | user, creator (hanya milik sendiri) | Menambah media ke koleksi. Body: `media_id` |
 | DELETE | `/api/users/{id}/collection/{media_id}` | Ya (Bearer) | user, creator (hanya milik sendiri) | Menghapus media dari koleksi |
-| GET | `/api/studio/media` | Ya (Bearer) | creator | Daftar media di Creator Studio (paginasi) |
-| POST | `/api/studio/media` | Ya (Bearer) | creator | Menambah media + upload cover (`multipart/form-data`) |
+| GET | `/api/studio/media` | Ya (Bearer) | creator | Daftar semua media, draft dan published (paginasi) |
+| POST | `/api/studio/media` | Ya (Bearer) | creator | Menambah media + upload cover (`multipart/form-data`). Status awal selalu `draft` |
 | GET | `/api/studio/media/{id}` | Ya (Bearer) | creator | Detail media |
 | PATCH | `/api/studio/media/{id}` | Ya (Bearer) | creator | Mengubah media. Dengan file: kirim `POST` + field `_method=PATCH` |
+| PATCH | `/api/studio/media/{id}/status` | Ya (Bearer) | creator | Mengubah status publikasi. Body: `status` (`draft` atau `published`) |
 | DELETE | `/api/studio/media/{id}` | Ya (Bearer) | creator | Menghapus media beserta file cover |
 | GET | `/api/studio/users` | Ya (Bearer) | creator | Daftar pengguna (paginasi) |
 
@@ -132,6 +133,14 @@ cover=<file>
 ```
 
 Jika `cover` tidak dikirim, cover lama dipertahankan. Jika dikirim, cover lama dihapus dari storage.
+
+### PATCH `/api/studio/media/{id}/status` (creator)
+
+Body JSON: `{ "status": "published" }` atau `{ "status": "draft" }`.
+
+Response `200`: `{ "data": { ...media, "status": "published" } }`. Nilai lain menghasilkan `422`, role `user` menghasilkan `403`.
+
+Field `status` yang dikirim ke endpoint tambah/ubah media diabaikan: status hanya bisa diubah lewat endpoint ini.
 
 ### DELETE `/api/studio/media/{id}` (creator)
 

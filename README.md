@@ -80,9 +80,24 @@ Pastikan backend dan frontend sudah berjalan (lihat [Menjalankan](#menjalankan))
 | 4 | Login | Semua | Klik **Login**, masukkan email dan password. Nama dan role tampil di navbar setelah berhasil. |
 | 5 | Koleksi pribadi | user, creator | Setelah login, klik **+ Koleksi** pada kartu konten. Hasilnya tampil di bagian **Koleksi Saya** di bawah katalog. Klik **Hapus** untuk mengeluarkannya. |
 | 6 | Menambah konten dan upload cover | creator | Buka **Creator Studio**, isi form **Tambah Konten**, pilih file cover bila ada (jpg, png, atau webp, maksimal 2 MB), lalu klik **Simpan**. |
-| 7 | Mengubah konten | creator | Di Creator Studio, klik **Edit** pada konten, ubah isian, lalu klik **Simpan perubahan**. Jika cover tidak diisi, cover lama dipertahankan. Klik **Batal edit** untuk membatalkan. |
-| 8 | Menghapus konten | creator | Di Creator Studio, klik **Hapus** pada konten, lalu setujui konfirmasi. File cover ikut terhapus. |
-| 9 | Logout | user, creator | Klik **Logout** di navbar. Token langsung tidak berlaku lagi di server. |
+| 7 | Mengelola publikasi (draft / published) | creator | Konten baru otomatis berstatus **Draft**. Di Creator Studio, klik **Publikasikan** agar tampil di katalog, atau **Jadikan draft** untuk menariknya kembali. |
+| 8 | Mengubah konten | creator | Di Creator Studio, klik **Edit** pada konten, ubah isian, lalu klik **Simpan perubahan**. Jika cover tidak diisi, cover lama dipertahankan. Klik **Batal edit** untuk membatalkan. |
+| 9 | Menghapus konten | creator | Di Creator Studio, klik **Hapus** pada konten, lalu setujui konfirmasi. File cover ikut terhapus. |
+| 10 | Logout | user, creator | Klik **Logout** di navbar. Token langsung tidak berlaku lagi di server. |
+
+## Fitur UAP: pengelolaan publikasi konten
+
+Creator menentukan kapan konten tersedia di katalog lewat status publikasi.
+
+- Status hanya `draft` atau `published`, disimpan di kolom `status` pada tabel `media`.
+- Konten baru selalu `draft`. Nilai ini ditentukan backend, `status` dari form tambah/ubah konten diabaikan.
+- Konten `draft` tetap tersimpan dan bisa dikelola di Creator Studio, tetapi tidak muncul di `GET /api/media`, dan `GET /api/media/{id}` membalas 404.
+- Konten `draft` juga tidak bisa ditambahkan ke koleksi dan tidak tampil di koleksi pengguna.
+- Status diubah lewat `PATCH /api/studio/media/{id}/status`, khusus role `creator`.
+
+Setelah mengambil versi ini, jalankan `php artisan migrate`. Konten yang sudah ada sebelumnya otomatis menjadi `published`.
+
+Bagian yang belum selesai: tidak ada. Penjadwalan publikasi otomatis berdasarkan tanggal tidak termasuk dalam fitur ini.
 
 ## Halaman frontend
 

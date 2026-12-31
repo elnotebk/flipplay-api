@@ -77,6 +77,7 @@ async function loadMedia(page = currentPage) {
 }
 
 function renderRow(media) {
+    const isPublished = media.status === 'published';
     const fileLink = media.cover_url
         ? `<a href="${escapeHtml(media.cover_url)}" target="_blank" rel="noopener">Lihat file cover ↗</a>`
         : '<span class="muted">Tanpa cover</span>';
@@ -87,9 +88,14 @@ function renderRow(media) {
             <div class="row-info">
                 <strong>${escapeHtml(media.title)}</strong>
                 <span class="muted">${escapeHtml(TYPE_LABELS[media.type] ?? media.type)} · ${escapeHtml(media.genre)} · ${escapeHtml(media.year)}</span>
-                <span><span class="aura ${auraClass(media.aura)}">${escapeHtml(media.aura)}</span> ${fileLink}</span>
+                <span><span class="aura ${auraClass(media.aura)}">${escapeHtml(media.aura)}</span>
+                    <span class="pub-status pub-${isPublished ? 'published' : 'draft'}">${isPublished ? 'Published' : 'Draft'}</span> ${fileLink}</span>
             </div>
             <div class="row-actions">
+                <button type="button" class="btn btn-sm ${isPublished ? 'btn-ghost' : 'btn-primary'}"
+                    data-status-id="${media.id}" data-next-status="${isPublished ? 'draft' : 'published'}">
+                    ${isPublished ? 'Jadikan draft' : 'Publikasikan'}
+                </button>
                 <button type="button" class="btn btn-ghost btn-sm" data-edit="${media.id}">Edit</button>
                 <button type="button" class="btn btn-danger btn-sm" data-delete="${media.id}">Hapus</button>
             </div>
@@ -133,7 +139,7 @@ form.addEventListener('submit', async (event) => {
         const fileInfo = media.cover_url ? ` File cover tersedia di: ${media.cover_url}` : '';
         showAlert(
             pageAlert,
-            `${isEdit ? 'Perubahan disimpan' : 'Konten berhasil ditambahkan'}: "${media.title}".${fileInfo}`,
+            `${isEdit ? 'Perubahan disimpan' : 'Konten disimpan sebagai draft'}: "${media.title}".${fileInfo}`,
             'success',
         );
 
@@ -244,7 +250,31 @@ async function deleteMedia(button, id) {
     }
 }
 
+/* ------------------------------------------------------------------ */
+/* Ubah status publikasi (PATCH /api/studio/media/{id}/status)         */
+/* ------------------------------------------------------------------ */
+async function changeStatus(button, id, status) {
+    setButtonLoading(button, true, 'Memproses...');
+    try {
+        const { data } = await apiFetch(`/studio/media/${id}/status`, { method: 'PATCH', body: { status } });
+        showAlert(
+            pageAlert,
+            data.status === 'published'
+                ? `"${data.title}" dipublikasikan dan sekarang tampil di katalog.`
+                : `"${data.title}" dijadikan draft dan tidak lagi tampil di katalog.`,
+            'success',
+        );
+        await loadMedia();
+    } catch (error) {
+        showAlert(pageAlert, `Gagal mengubah status: ${error.message}`, 'error');
+        setButtonLoading(button, false);
+    }
+}
+
 listEl.addEventListener('click', (event) => {
+    const statusBtn = event.target.closest('[data-status-id]');
+    if (statusBtn) return changeStatus(statusBtn, Number(statusBtn.dataset.statusId), statusBtn.dataset.nextStatus);
+
     const editBtn = event.target.closest('[data-edit]');
     if (editBtn) return startEdit(Number(editBtn.dataset.edit));
 

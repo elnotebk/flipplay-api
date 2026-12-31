@@ -20,6 +20,7 @@ class MediaResource extends JsonResource
             'rating'     => $this->rating,
             'cover_path' => $this->cover_path,
             'cover_url'  => $this->cover_path ? Storage::disk('public')->url($this->cover_path) : null,
+            'status'     => $this->status,
             'users'      => UserResource::collection($this->whenLoaded('users')),
         ];
     }
